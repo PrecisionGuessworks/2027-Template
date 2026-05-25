@@ -1,0 +1,48 @@
+package frc.robot.commands.TestCommands;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants;
+import frc.robot.subsystems.ClimberSubsystem;
+
+
+public class MoveClimber extends Command {
+
+  private final ClimberSubsystem m_climber;
+  // private Timer m_ejectTimer = new Timer();
+
+  public MoveClimber(ClimberSubsystem climber) {
+
+    m_climber = climber;
+
+    // Use addRequirements() here to declare subsystem dependencies.
+    addRequirements(climber);
+  }
+
+  // Called when the command is initially scheduled.
+  @Override
+  public void initialize() {
+    m_climber.setHeight(Constants.Climber.maxHeight);
+    
+    
+  }
+
+  // Called every time the scheduler runs while the command is scheduled.
+  @Override
+  public void execute() {
+    
+ 
+  }
+
+  // Called once the command ends or is interrupted.
+  @Override
+  public void end(boolean interrupted) {
+    m_climber.setHeight(Constants.Climber.PreClimbHeight);
+
+  }
+
+  // Returns true when the command should end.
+  // @Override
+  // public boolean isFinished() {
+  //   return m_ejectTimer.get() > 0.35;
+  // }
+}

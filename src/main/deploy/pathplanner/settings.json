@@ -1,0 +1,47 @@
+{
+  "robotWidth": 0.80645,
+  "robotLength": 0.9525,
+  "holonomicMode": true,
+  "pathFolders": [
+    "Center",
+    "Left",
+    "Anti",
+    "Right",
+    "Tests"
+  ],
+  "autoFolders": [
+    "Anti",
+    "Center",
+    "Left",
+    "Pair",
+    "Right"
+  ],
+  "defaultMaxVel": 4.0,
+  "defaultMaxAccel": 3.5,
+  "defaultMaxAngVel": 250.0,
+  "defaultMaxAngAccel": 450.0,
+  "defaultNominalVoltage": 12.1,
+  "robotMass": 68.0389,
+  "robotMOI": 4.3102,
+  "robotTrackwidth": 0.5588,
+  "driveWheelRadius": 0.0508,
+  "driveGearing": 5.36,
+  "maxDriveSpeed": 5.0,
+  "driveMotorType": "krakenX60FOC",
+  "driveCurrentLimit": 120.0,
+  "wheelCOF": 1.2,
+  "flModuleX": 0.257,
+  "flModuleY": 0.246,
+  "frModuleX": 0.257,
+  "frModuleY": -0.246,
+  "blModuleX": -0.257,
+  "blModuleY": 0.246,
+  "brModuleX": -0.257,
+  "brModuleY": -0.246,
+  "bumperOffsetX": 0.0,
+  "bumperOffsetY": 0.0,
+  "robotFeatures": [
+    "{\"name\":\"Intake\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.55,\"y\":0.0},\"size\":{\"width\":0.76,\"length\":0.19},\"borderRadius\":0.05,\"strokeWidth\":0.02,\"filled\":false}}",
+    "{\"name\":\"Climber\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.0,\"y\":-0.24},\"size\":{\"width\":0.15,\"length\":0.15},\"borderRadius\":0.05,\"strokeWidth\":0.02,\"filled\":true}}"
+  ]
+}
