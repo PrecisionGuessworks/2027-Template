@@ -35,17 +35,9 @@ import frc.robot.generated.Elastic;
 public class Constants {
     // CANID's:
     //
-    // Drivetrain 1-19
-    // - 4 drive, 4 steer
-    // Shooter / Indexer 20-29 
-    // - 2 hood, 2 shooter, 1 indexer
-    // Intake / Hopper 30-39
-    // - 1 intake deploy, 2 intake roller, 1 hopper
-    // Climber 40-49
-    // - 2 climber motors
+
 
     // Current limits are under each of the subsystems.
-    
 
     // "rio" for rio bus
     public static final String kDriveTrainCanivoreName = "driveTrain"; // need to update in tuner generated file when new file is used
@@ -56,7 +48,7 @@ public class Constants {
     public static final boolean isSim =  edu.wpi.first.wpilibj.RobotBase.isSimulation(); // Uses diffrent constants if sim or real
     public static final boolean SimFuel = isSim; // Set to true to enable fuel simulation
     public static final boolean DogLogEnabled = true; // Set to true to enable DogLog telemetry
-    public static final boolean DogLogNetworkTables = true; // Set to true to enable DogLog over NetworkTables
+    public static final boolean DogLogNetworkTables = !DriverStation.isFMSAttached(); // Set to true to enable DogLog over NetworkTables
     public static final boolean LogHardware = true; // Set to true to enable hardware logging in DogLog (Should be on unless low on ram/cpu)
     public static final boolean UseRewind = DriverStation.isFMSAttached(); // Records video for robot from the limelights
 
@@ -68,14 +60,6 @@ public class Constants {
     new Pose2d(4.626,4.035,new Rotation2d(0)) : // Blue
     new Pose2d(11.915,4.035,new Rotation2d(0)); // Red
 
-    public static final Pose2d upperPassPose = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Blue ?
-    new Pose2d(2.5,6,new Rotation2d(0)) : // Blue
-    new Pose2d(14,6,new Rotation2d(0)); // Red
-
-    public static final Pose2d lowerPassPose = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Blue ? 
-    new Pose2d(2.5,2,new Rotation2d(0)) : // Blue
-    new Pose2d(14,2,new Rotation2d(0)); // Red
-
 
     public static InterpolatingDoubleTreeMap ShotVelocity;
     // Distance in meters , velocity in rads per second
@@ -84,14 +68,7 @@ public class Constants {
         ShotVelocity.put(0.5, 150.0);
         ShotVelocity.put(1.0, 155.0);
         ShotVelocity.put(1.5, 165.0);
-        ShotVelocity.put(2.0, 175.0);
-        ShotVelocity.put(2.5, 185.0);
-        ShotVelocity.put(3.0, 215.0);
-        ShotVelocity.put(3.5, 285.0);
-        ShotVelocity.put(4.0, 335.0);
-        ShotVelocity.put(4.5, 375.0);
-        ShotVelocity.put(5.0, 480.0);
-        ShotVelocity.put(5.5, 490.0);
+
     }
     public static InterpolatingDoubleTreeMap ShotAngle;
     // Distance in meters , Angle of Hood
@@ -100,14 +77,7 @@ public class Constants {
         ShotAngle.put(0.5, Units.degreesToRadians(10));
         ShotAngle.put(1.0, Units.degreesToRadians(12));
         ShotAngle.put(1.5, Units.degreesToRadians(16));
-        ShotAngle.put(2.0, Units.degreesToRadians(24));
-        ShotAngle.put(2.5, Units.degreesToRadians(27));
-        ShotAngle.put(3.0, Units.degreesToRadians(29));
-        ShotAngle.put(3.5, Units.degreesToRadians(31));
-        ShotAngle.put(4.0, Units.degreesToRadians(34));
-        ShotAngle.put(4.5, Units.degreesToRadians(38));
-        ShotAngle.put(5.0, Units.degreesToRadians(40));
-        ShotAngle.put(5.5, Units.degreesToRadians(42));
+
     }
     // Used for sotm (Shoot on the move)
     public static InterpolatingDoubleTreeMap ShotTime;
@@ -117,38 +87,7 @@ public class Constants {
         ShotTime.put(0.5, 1.1);
         ShotTime.put(1.0, 1.1);
         ShotTime.put(1.5, 1.2);
-        ShotTime.put(2.0, 1.3);
-        ShotTime.put(2.5, 1.3);
-        ShotTime.put(3.0, 1.4);
-        ShotTime.put(3.5, 1.4);
-        ShotTime.put(4.0, 1.5);
-        ShotTime.put(4.5, 1.5);
-        ShotTime.put(5.0, 1.5);
-        ShotTime.put(5.5, 1.5);
-    }
 
-    public static InterpolatingDoubleTreeMap PassVelocity;
-    static {
-        PassVelocity = new InterpolatingDoubleTreeMap();
-        PassVelocity.put(4.0, 450.0);
-        PassVelocity.put(6.0, 475.0);
-        PassVelocity.put(8.0, 475.0);
-    }
-
-    public static InterpolatingDoubleTreeMap PassAngle;
-    static {
-        PassAngle = new InterpolatingDoubleTreeMap();
-        PassAngle.put(4.0, Units.degreesToRadians(40));
-        PassAngle.put(6.0, Units.degreesToRadians(40));
-        PassAngle.put(8.0, Units.degreesToRadians(40));
-    }
-
-    public static InterpolatingDoubleTreeMap PassTime;
-    static {
-        PassTime = new InterpolatingDoubleTreeMap();
-        PassTime.put(4.0, 1.0);
-        PassTime.put(6.0, 1.2);
-        PassTime.put(8.0, 1.4);
     }
 
     // For simulation only
@@ -267,23 +206,6 @@ public class Constants {
     public static final double hoodBumpAngle = Units.degreesToRadians(11); 
     public static final double ShooterBumpVelocity = 215.0; 
     
-    // Bump Pass values
-    public static final double hoodBumpPassAngle = Units.degreesToRadians(45);
-    public static final double ShooterBumpPassVelocity = 500.0; 
-
-    public static final double WarmupVelocity = 350.0;
-     public static final double WarmupVelocityFar = 400.0;
-    public static final double WarmupVelocityBump = 215; // Warmup velocity for bump shot
-
-
-    // Auto Bump Values
-    public static final double ShooterBumpVelocityAngle = 180.0;
-    public static final double hoodBumpAngleAngle = Units.degreesToRadians(9);
-    public static final double ShooterBumpVelocityAuto = 180.0;
-    public static final double hoodBumpAngleAuto = Units.degreesToRadians(6.5);
-
-    
-
     public static final double AngleTolerance = Units.degreesToRadians(0.1);
 
     public static final double outtakeVelocity = 1300.0; // rads/s
@@ -387,20 +309,6 @@ public class Constants {
     public static final double retractSlowPush = 8;     // How many cycles to extend out when intake slow is called after pullcount is done 
     public static final double retractSlowPushHold = 20;// How many cycles to hold still after extending when intake slow is called, before allowing retract again
 
-    // Used for auto home. Currrently not used.
-    public static final double retractHomeSpeed = Units.inchesToMeters(0.13);
-    public static final double retractHomeStatorCurrent = 10.0; // Amps
-    public static final double retractHomeSupplyCurrent = 10.0; // Amps
-    public static final double retractHomeCutoffVelocity = 0.01; // m/s, when to stop retracting in home command
-
-    public static final double intakeCRollerVelocity = 105;
-
-    // Used for anti-jam c intake, which not used
-    public static final double antiJamCRollerVelocity = 25;
-    public static final double antiJamCRollerTime = 0.1;
-    public static final double antiJamCRollerTimeCool = 0.2;
-    public static final double antiJamCRollerTimeSpinup = 1;
-
 
     public static final double intakeABRollerVelocity = 60; // AB normal intake speed
     public static final double intakeABRollerAttackVelocity = 35; // AB attack intake speed
@@ -445,9 +353,6 @@ public class Constants {
     public static final double minHeight = 0.0;
     public static final double maxHeight = Units.inchesToMeters(10.0); 
     public static final double startingHeight = minHeight;
-    public static final double stowHeight = Units.inchesToMeters(2.0);
-    public static final double PostClimbHeight = Units.inchesToMeters(5); 
-    public static final double PreClimbHeight = Units.inchesToMeters(9.0);
     public static final double Tolerance = Units.inchesToMeters(0.1);
 
     public static final double ManualSpeed = 0.01; // increase to make manual control faster, decrease to make it slower

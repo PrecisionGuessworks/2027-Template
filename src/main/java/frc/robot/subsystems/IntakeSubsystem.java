@@ -245,7 +245,7 @@ public class IntakeSubsystem extends SubsystemBase {
     if (!RobotContainer.driver.rightTrigger().getAsBoolean()||!RobotContainer.operator.leftBumper().getAsBoolean()) {
       setABRollerVelocity(Constants.Intake.SlowABRollerVelocity);
       if (getPosition() > Constants.Intake.attackPosition - Units.inchesToMeters(2)) {
-        setCRollerVelocity(Constants.Intake.intakeCRollerVelocity);
+        setCRollerVelocity(Constants.Intake.SlowCRollerVelocity);
       } else {
         setCRollerVelocity(Constants.Intake.SlowCRollerVelocity);
       }
@@ -321,20 +321,12 @@ public class IntakeSubsystem extends SubsystemBase {
     m_deployMotor.setSensorPosition(0.0);
   }
 
-  public void retractIntakeHome() {
-    m_targetPosition -= Constants.Intake.retractHomeSpeed;
-  }
-
   public double getDepolyMotorCurrent() {
     return m_deployMotor.getSupplyCurrent();
   }
 
   public double getDeployVelocity() {
     return m_deployMotor.getSensorVelocity();
-  }
-
-  public boolean isDeployStalled() { // Maybe use velocity and current to determine if stalled?
-    return getDepolyMotorCurrent() >= Constants.Intake.retractHomeStatorCurrent;
   }
 
   private boolean LastDepot = false;

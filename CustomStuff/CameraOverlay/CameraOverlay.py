@@ -63,7 +63,7 @@ while True:
 
     # Draw some lines on the frame
     height, width, _ = frame.shape
-    cv2.line(frame, (int(width*242/640), 0), (int(width*231/640), height), (0, 255, 0), 2)  # Vertical line in the middle
+    cv2.line(frame, (int(width*242/640), 0), (int(width*231/640), height), (0, 255, 0), 2)
     cv2.line(frame, (int(width*196/640), 0), (int(width*187/640), height), (0, 255, 0), 2)
 
     # Display the resulting frame

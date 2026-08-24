@@ -26,13 +26,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.HooperOuttake;
 import frc.robot.commands.Intake;
 import frc.robot.commands.Outtake;
-import frc.robot.commands.Auto.AutoBumpScore;
-import frc.robot.commands.Shoot.BumpPass;
 import frc.robot.commands.Shoot.ZoneScore;
-import frc.robot.commands.TestCommands.IntakeRoll;
-import frc.robot.commands.TestCommands.MoveIntake;
-import frc.robot.commands.TestCommands.MoveShooter;
-import frc.robot.commands.TestCommands.SpinShooter;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.HopperSubsystem;
@@ -46,11 +40,8 @@ public class RobotContainer {
 
     public static final CommandXboxController driver = new CommandXboxController(0);
     public static final CommandXboxController operator = new CommandXboxController(1);
-
-    // public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
     public static final CommandSwerveDrivetrain drivetrain = new CommandSwerveDrivetrain(TunerConstants.DrivetrainConstants,250, Constants.Vision.ODOM_STD_DEV, Constants.Vision.kSingleTagStdDevs, TunerConstants.FrontLeft, TunerConstants.FrontRight, TunerConstants.BackLeft, TunerConstants.BackRight);
 
-    /* Setting up bindings for necessary control of the swerve drive platform */
     public static final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
             .withDeadband(MaxSpeed * Constants.Drive.DriveDeadband).withRotationalDeadband(MaxAngularRate * Constants.Drive.RotationDeadband)
             .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
@@ -68,11 +59,8 @@ public class RobotContainer {
         .withHeadingPID(Constants.Drive.PRotation, Constants.Drive.IRotation, Constants.Drive.DRotation);
 
     private PowerDistribution powerDistribution = new PowerDistribution();
-
     private final SendableChooser<Command> autoChooser;
-
     Map<String, Command> robotCommands  = new HashMap<String, Command>();
-
     // public static final ClimberSubsystem climber = new ClimberSubsystem();
     public static final IntakeSubsystem intake = new IntakeSubsystem();
     public static final ShooterSubsystem shooter = new ShooterSubsystem();
@@ -100,9 +88,6 @@ public class RobotContainer {
         //     .withTargetDirection(SOTM.targetangle( ))
         //     .withTargetRateFeedforward(SOTM.targetAngleFeeds())
         //     )));
-        robotCommands.put("BumpScore", new AutoBumpScore(shooter, hopper));
-        robotCommands.put("ScoreWarmup", Commands.runOnce(() -> shooter.setShooterVelocity(Constants.Shooter.WarmupVelocity)));
-        robotCommands.put("ScoreWarmupFar", Commands.runOnce(() -> shooter.setShooterVelocity(Constants.Shooter.WarmupVelocityFar)));
         // robotCommands.put("L4", Commands.runOnce(() -> RobotContainer.climber.setHeightLocation(4)));
     
         NamedCommands.registerCommands(robotCommands);
@@ -167,10 +152,6 @@ public class RobotContainer {
         
         // driver.a().whileTrue(new MoveClimber(climber));
         driver.a().onTrue(Commands.runOnce(() -> intake.flipAttackMode()));
-        driver.b().whileTrue(new MoveIntake(intake));
-        driver.x().whileTrue(new MoveShooter(shooter));
-        // driver.y().whileTrue(new IntakeRoll(intake));
-        driver.y().whileTrue(new SpinShooter(shooter));
         driver.rightStick().whileTrue(drivetrain.applyRequest(() -> brake));
 
         // driver.y().whileTrue(drivetrain.applyRequest(() ->
@@ -196,13 +177,6 @@ public class RobotContainer {
          intake.setManualHeight(input);
         }
     }));
-    operator.leftTrigger().and(operator.b()).whileTrue(Commands.runOnce(() -> intake.toggleSoftLimitsEnabled()));
-    operator.a().onTrue(Commands.runOnce(() -> shooter.setBumpWarmup()));
-    operator.y().onTrue(Commands.runOnce(() -> shooter.isSafeOVERIDE = true));
-    operator.y().onFalse(Commands.runOnce(() -> shooter.isSafeOVERIDE = false));
-    operator.x().whileTrue(new HooperOuttake(hopper, shooter));
-    operator.b().whileTrue(new Outtake(intake));
-
     }
 
 
@@ -211,7 +185,6 @@ public class RobotContainer {
 
 
     public Command getAutonomousCommand() {
-       
         return autoChooser.getSelected();
     }
 

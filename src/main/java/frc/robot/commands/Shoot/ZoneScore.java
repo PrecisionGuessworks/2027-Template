@@ -61,11 +61,9 @@ public class ZoneScore extends Command {
     Alliance alliance = DriverStation.getAlliance().orElse(Alliance.Blue);
     if ((currentPose.getX() > Constants.Pose.ZoneLine && alliance == Alliance.Blue)||(currentPose.getX() < Constants.Pose.ZoneLine && alliance == Alliance.Red)) {
         if (currentPose.getY() > Constants.Pose.Halfline){
-           target = Constants.ShotCalc.upperPassPose.getTranslation();
           //  System.out.println("Upper Pass Pose");
            DogLog.log("SOTM: Target","Upper Pass Pose");
         } else {
-            target = Constants.ShotCalc.lowerPassPose.getTranslation();
             // System.out.println("Lower Pass Pose");
             DogLog.log("SOTM: Target","Lower Pass Pose");
         }

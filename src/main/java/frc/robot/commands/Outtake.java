@@ -20,10 +20,7 @@ public class Outtake extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-
       m_intake.setABRollerVelocity(-Constants.Intake.intakeABRollerVelocity);
-      m_intake.setCRollerVelocity(-Constants.Intake.intakeCRollerVelocity);
-
   }
 
   // Called every time the scheduler runs while the command is scheduled.
